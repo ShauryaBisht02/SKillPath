@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillPath — Your Career Rocket 🚀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Floating blobs background -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🚀</span>
+      <span class="logo-text">SkillPath</span>
+    </div>
+    <nav class="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#generate" class="nav-link">Generate</a>
+      <a href="#roadmaps" class="nav-link">My Roadmaps</a>
+    </nav>
+    <button class="btn-fire" id="ctaBtn">Start for Free ✨</button>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI-Powered Career Intelligence
+    </div>
+    <h1 class="hero-title">
+      Build Your Dream<br />
+      <span class="title-gradient">Career Roadmap</span><br />
+      In 30 Seconds 🔥
+    </h1>
+    <p class="hero-sub">
+      Stop wondering. Start mapping. Gemini AI analyzes your goals and builds<br />
+      a hyper-personalized step-by-step career path — just for you.
+    </p>
+
+    <div class="hero-cta-row">
+      <button class="btn-fire big" onclick="scrollToGenerate()">Generate My Roadmap 🗺️</button>
+      <button class="btn-ghost big" onclick="loadSampleRoadmap()">See an Example 👀</button>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <span class="stat-num">50K+</span>
+        <span class="stat-label">Roadmaps Created</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Career Paths</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">User Satisfaction</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">30s</span>
+        <span class="stat-label">Time to Generate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-title">Three Steps to Your<br /><span class="title-gradient">Dream Career ✨</span></h2>
+    <div class="steps-grid">
+      <div class="step-card" style="--step-color: #FF6B35; --step-bg: #FFF3EF;">
+        <div class="step-num">01</div>
+        <div class="step-icon">🎯</div>
+        <h3>Tell Us Your Goal</h3>
+        <p>Share your dream role, current skills, and experience. The more specific, the better the map!</p>
+      </div>
+      <div class="step-card" style="--step-color: #7B2FFF; --step-bg: #F3EEFF;">
+        <div class="step-num">02</div>
+        <div class="step-icon">🤖</div>
+        <h3>AI Does the Magic</h3>
+        <p>Gemini AI processes thousands of career paths to craft a roadmap uniquely tailored to YOU.</p>
+      </div>
+      <div class="step-card" style="--step-color: #00C896; --step-bg: #EDFFF9;">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <h3>Start Your Journey</h3>
+        <p>Follow your personalized milestones, track progress, and celebrate wins along the way!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATE SECTION -->
+  <section class="generate-section" id="generate">
+    <div class="generate-card">
+      <div class="generate-header">
+        <h2>🗺️ Generate Your Roadmap</h2>
+        <p>Fill in the details below — the AI will do the rest!</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>🎯 Dream Job Title</label>
+          <input type="text" id="goalInput" placeholder="e.g. Full Stack Developer, Data Scientist..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>💼 Current Role / Background</label>
+          <input type="text" id="currentRole" placeholder="e.g. Student, Marketing Manager..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>🛠️ Skills You Already Have</label>
+          <input type="text" id="currentSkills" placeholder="e.g. Python basics, Excel, Communication..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>⏱️ Timeframe</label>
+          <select id="timeframe" class="form-input">
+            <option value="">Select your timeline...</option>
+            <option value="3 months">3 Months (Sprint Mode 💨)</option>
+            <option value="6 months">6 Months (Steady Pace 🚶)</option>
+            <option value="1 year">1 Year (Solid Growth 🌱)</option>
+            <option value="2 years">2 Years (Deep Mastery 🏆)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label>🌟 Anything Specific You Want to Focus On?</label>
+        <textarea id="focusArea" placeholder="e.g. I want to focus on backend development, open source contributions, or switching from frontend to ML..." class="form-textarea"></textarea>
+      </div>
+
+      <button class="btn-fire big full-btn" id="generateBtn" onclick="generateRoadmap()">
+        <span id="btnText">✨ Generate My AI Roadmap</span>
+        <div class="btn-loader hidden" id="btnLoader">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ROADMAP OUTPUT -->
+  <section class="roadmap-section hidden" id="roadmapOutput">
+    <div class="roadmap-header-bar">
+      <div>
+        <h2 id="roadmapTitle">Your Career Roadmap 🗺️</h2>
+        <p id="roadmapSubtitle">Personalized just for you by Gemini AI</p>
+      </div>
+      <div class="roadmap-actions">
+        <button class="btn-outline" onclick="saveRoadmap()">💾 Save Roadmap</button>
+        <button class="btn-outline" onclick="shareRoadmap()">🔗 Share</button>
+      </div>
+    </div>
+
+    <div id="roadmapContent" class="roadmap-content"></div>
+  </section>
+
+  <!-- SAVED ROADMAPS -->
+  <section class="saved-section" id="roadmaps">
+    <p class="section-eyebrow">My Collection</p>
+    <h2 class="section-title">Your Saved Roadmaps 📚</h2>
+    <div id="savedRoadmapsContainer" class="saved-grid">
+      <div class="empty-state">
+        <div class="empty-icon">🗺️</div>
+        <p>No roadmaps yet! Generate your first one above.</p>
+        <button class="btn-fire" onclick="scrollToGenerate()">Create First Roadmap 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
